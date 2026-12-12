@@ -22,13 +22,16 @@ function newGrid(){
 
     for(let i = 0; i < totalSquare; i++){
         const item = document.createElement('div');
+        let eventCount = 0;
         item.classList.add('gridItem');
         item.style.flex = `0 0 calc(100% / ${noOfItem})`;
         item.style.height = `calc(100% / ${noOfItem})`;
         itemWrapper.append(item);
         allGrids.push(item);
         item.addEventListener('mouseenter', () =>{
-            item.style.backgroundColor = '#000000';
+            eventCount++
+            const randomColor = Math.floor(Math.random() * 360);
+            item.style.backgroundColor = `hsl(${randomColor} 75% 60% / ${eventCount / 10})`;
         });
     }
 }
